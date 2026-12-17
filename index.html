@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPS Mais Peças e Acessórios</title>
+  <!-- Importando o CSS separado -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Importando o Vue 3 via CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+    <header>
+      <div class="logo">MPS</div>
+      <nav>
+        <a href="#pecas">Peças</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Orçamento</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>{{ heroTitulo }}</h1>
+      <p>{{ heroSubtitulo }}</p>
+      <div class="hero-buttons">
+        <button class="btn" @click="irPara('contato')">Pedir Orçamento</button>
+        <button class="btn btn-outline" @click="irPara('servicos')">Ver Serviços</button>
+      </div>
+    </section>
+
+    <!-- Seção de Peças e Acessórios -->
+    <section id="pecas" class="section">
+      <h2>Peças e Acessórios</h2>
+      <p class="section-subtitle">Trabalhamos com peças de qualidade para manter o seu carro sempre em dia.</p>
+      <div class="grid">
+        <div class="card" v-for="(peca, index) in pecas" :key="index">
+          <div class="card-icon">{{ peca.icone }}</div>
+          <h3>{{ peca.titulo }}</h3>
+          <p>{{ peca.descricao }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Serviços (Mecânica e Elétrica) -->
+    <section id="servicos" class="section section-alt">
+      <div class="section-inner">
+        <h2>Serviços de Mecânica e Elétrica</h2>
+        <p class="section-subtitle">Diagnóstico preciso e mão de obra especializada no mesmo lugar.</p>
+        <div class="grid">
+          <div class="card" v-for="(servico, index) in servicos" :key="index">
+            <div class="card-icon">{{ servico.icone }}</div>
+            <h3>{{ servico.titulo }}</h3>
+            <p>{{ servico.descricao }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Orçamento / Contato -->
+    <section id="contato" class="section">
+      <h2>Solicite um Orçamento</h2>
+      <p class="section-subtitle">Preencha os dados abaixo para consultar peças ou agendar um serviço.</p>
+      
+      <div class="contato-box">
+        <form @submit.prevent="enviarOrcamento">
+          <div class="form-group">
+            <label for="nome">Seu nome</label>
+            <input id="nome" type="text" v-model="form.nome" placeholder="Ex: João Silva" required>
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">WhatsApp / Telefone</label>
+            <input id="telefone" type="tel" v-model="form.telefone" placeholder="(11) 99999-9999" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo">O que você precisa?</label>
+            <select id="tipo" v-model="form.tipo" required>
+              <option value="Peças e Acessórios">Peças e Acessórios</option>
+              <option value="Mecânica Geral">Serviço de Mecânica</option>
+              <option value="Elétrica Automotiva">Serviço de Elétrica</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Detalhes (modelo do carro, ano, peça ou problema)</label>
+            <textarea id="mensagem" v-model="form.mensagem" placeholder="Ex: Gol 2018 - preciso de troca de pastilha de freio e revisão elétrica" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-full">Enviar Solicitação</button>
+        </form>
+
+        <p v-if="mensagemSucesso" class="success-msg">
+          {{ mensagemSucesso }}
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; {{ anoAtual }} {{ marca }}. Todos os direitos reservados.</p>
+      <p>Peças automotivas, acessórios, mecânica geral e elétrica.</p>
+    </footer>
+  </div>
+
+  <!-- Importando o JavaScript/Vue separado -->
+  <script src="app.js"></script>
+</body>
+</html>
