@@ -2,10 +2,11 @@
 
 Landing page institucional e responsiva desenvolvida para a **MPS Mais Peças e Acessórios**, apresentando a venda de peças e acessórios automotivos, além dos serviços de mecânica geral e elétrica automotiva.
 
-## Demo
+## Demonstração
 
-Após ativar o GitHub Pages, o site ficará disponível em:
-**[https://lpss10.github.io/MPS/](https://lpss10.github.io/MPS/)**
+[![Ver Demonstração](https://img.shields.io/badge/Ver_Demonstração-F97316?style=for-the-badge&logo=githubpages&logoColor=white)](https://lpss10.github.io/MPS/)
+
+![Demonstração da Landing Page MPS](./demo.png)
 
 ## Tecnologias Utilizadas
 
@@ -19,4 +20,6 @@ Após ativar o GitHub Pages, o site ficará disponível em:
 MPS/
 ├── index.html   # Estrutura principal da landing page
 ├── style.css    # Estilos e responsividade
-└── app.js       # Lógica e dados em Vue 3
+├── app.js       # Lógica e dados em Vue 3
+├── demo.png     # Captura de tela da página
+└── README.md    # Documentação do projeto
